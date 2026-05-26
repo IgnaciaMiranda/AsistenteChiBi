@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chibi — Asistente Emocional</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="petal-deco">✿</div>
+  <div>
+    <div class="logo">Chibi</div>
+    <div class="logo-sub">Asistente Emocional</div>
+  </div>
+  <div class="header-right">
+    <div class="status-dot" id="statusDot"></div>
+    <span class="status-label" id="statusLabel">Verificando...</span>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section">Respiración</div>
+    <button class="cmd-btn" onclick="cmdRespiracion('4-7-8')">
+      <span class="cmd-icon">○</span> 4-7-8 Calma
+    </button>
+    <button class="cmd-btn" onclick="cmdRespiracion('caja')">
+      <span class="cmd-icon">○</span> Respiración caja
+    </button>
+    <button class="cmd-btn" onclick="cmdRespiracion('rapida')">
+      <span class="cmd-icon">○</span> Express ansiedad
+    </button>
+
+    <div class="sidebar-section">Bienestar</div>
+    <button class="cmd-btn" onclick="cmdFrase()">
+      <span class="cmd-icon">✦</span> Frase motivacional
+    </button>
+    <button class="cmd-btn" onclick="cmdApoyo()">
+      <span class="cmd-icon">✦</span> Consejo de apoyo
+    </button>
+    <button class="cmd-btn" onclick="cmdPsicologo()">
+      <span class="cmd-icon">✦</span> Cuándo ir al psicólogo
+    </button>
+
+    <div class="sidebar-section">Ayuda</div>
+    <button class="cmd-btn" onclick="cmdCrisis()">
+      <span class="cmd-icon">!</span> Líneas de apoyo
+    </button>
+    <button class="cmd-btn" onclick="openModal('ayudaModal')">
+      <span class="cmd-icon">?</span> Ayuda / Comandos
+    </button>
+
+    <div class="sidebar-section">Sesión</div>
+    <button class="cmd-btn" onclick="cmdDiario()">
+      <span class="cmd-icon">—</span> Escribir en diario
+    </button>
+    <button class="cmd-btn" onclick="cmdVerDiario()">
+      <span class="cmd-icon">—</span> Ver diario
+    </button>
+    <button class="cmd-btn" onclick="cmdNuevo()">
+      <span class="cmd-icon">×</span> Nueva sesión
+    </button>
+  </aside>
+
+  <!-- Chat -->
+  <div class="chat-wrap">
+    <div id="messages"></div>
+
+    <div class="input-area">
+      <!-- Formulario diario -->
+      <div class="diary-form" id="diaryForm">
+        <input type="text" id="diaryEmocion" placeholder="Emoción principal (ej: triste, bien, ansioso/a)">
+        <input type="text" id="diaryTexto" placeholder="Tu nota de hoy...">
+        <div class="diary-actions">
+          <button onclick="closeDiary()">Cancelar</button>
+          <button class="save-btn" onclick="guardarDiario()">Guardar</button>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <textarea id="userInput" rows="1"
+          placeholder="Cuéntame cómo estás hoy..."
+          onkeydown="handleKey(event)"
+          oninput="autoResize(this)"></textarea>
+        <button id="sendBtn" onclick="enviarMensaje()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+      <div class="input-hint">Privacidad: esta conversación no se guarda en disco. Todo se borra al cerrar.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal ayuda -->
+<div class="modal-backdrop" id="ayudaModal">
+  <div class="modal">
+    <h2>Comandos de Chibi</h2>
+    <ul>
+      <li><strong>Respiración 4-7-8</strong> — calma profunda</li>
+      <li><strong>Respiración caja</strong> — equilibrio</li>
+      <li><strong>Respiración express</strong> — ansiedad leve</li>
+      <li><strong>Frase motivacional</strong> — inspiración</li>
+      <li><strong>Consejo de apoyo</strong> — estrategias emocionales (Bupa Salud)</li>
+      <li><strong>Cuándo ir al psicólogo</strong> — señales y beneficios (Clínica Alemana)</li>
+      <li><strong>Líneas de apoyo</strong> — todos los recursos del Gobierno de Chile</li>
+      <li><strong>Escribir en diario</strong> — registro emocional (solo esta sesión)</li>
+      <li><strong>Ver diario</strong> — entradas de la sesión</li>
+      <li><strong>Nueva sesión</strong> — borra el historial de conversación</li>
+    </ul>
+    <p style="margin-top:12px; font-size:12px; color:var(--gray);">
+      Autora: Ignacia Miranda · Ing. en Computación · Universidad de La Serena (ULS)
+    </p>
+    <button class="close-btn" onclick="closeModal('ayudaModal')">Cerrar</button>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
